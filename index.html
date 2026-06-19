@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Predictive Modeling Playground</title>
+  <meta name="description" content="Interactive machine learning playground for predictive modeling with Linear Regression, Decision Trees, and Random Forest algorithms. Train, test, and visualize model performance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#logoGrad)" stroke-width="2"/>
+            <path d="M7 14 L11 10 L15 14 L19 9 L22 12" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="7" cy="14" r="1.5" fill="url(#logoGrad)"/>
+            <circle cx="22" cy="12" r="1.5" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">ML<span class="logo-accent">Playground</span></span>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Supervised Learning Studio
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span>🧠</span> Predictive Modeling with Machine Learning
+      </div>
+      <h1 class="hero-title">
+        Build, Train &amp;<br/>
+        <span class="gradient-text">Evaluate Models</span>
+      </h1>
+      <p class="hero-subtitle">
+        Explore supervised learning algorithms, train models on real datasets,
+        and visualize performance with interactive charts and metrics.
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Algorithms</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Datasets</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Experiments</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Step 1: Dataset Selection -->
+    <section class="step-section" id="step-dataset">
+      <div class="step-header">
+        <div class="step-num">01</div>
+        <div>
+          <h2 class="step-title">Choose Your Dataset</h2>
+          <p class="step-desc">Select a dataset to train and evaluate your model</p>
+        </div>
+      </div>
+      <div class="dataset-grid" id="datasetGrid">
+        <div class="dataset-card active" data-dataset="iris" id="ds-iris">
+          <div class="ds-icon">🌸</div>
+          <div class="ds-info">
+            <h3>Iris Flower</h3>
+            <p>Classify iris species based on sepal/petal measurements</p>
+            <div class="ds-meta">
+              <span class="tag">150 samples</span>
+              <span class="tag">4 features</span>
+              <span class="tag tag-class">Classification</span>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card" data-dataset="diabetes" id="ds-diabetes">
+          <div class="ds-icon">🏥</div>
+          <div class="ds-info">
+            <h3>Diabetes Risk</h3>
+            <p>Predict diabetes likelihood from health indicators</p>
+            <div class="ds-meta">
+              <span class="tag">768 samples</span>
+              <span class="tag">8 features</span>
+              <span class="tag tag-class">Classification</span>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card" data-dataset="housing" id="ds-housing">
+          <div class="ds-icon">🏠</div>
+          <div class="ds-info">
+            <h3>Housing Prices</h3>
+            <p>Predict house prices from size, location and features</p>
+            <div class="ds-meta">
+              <span class="tag">506 samples</span>
+              <span class="tag">13 features</span>
+              <span class="tag tag-reg">Regression</span>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card" data-dataset="cancer" id="ds-cancer">
+          <div class="ds-icon">🔬</div>
+          <div class="ds-info">
+            <h3>Breast Cancer</h3>
+            <p>Diagnose breast cancer as malignant or benign</p>
+            <div class="ds-meta">
+              <span class="tag">569 samples</span>
+              <span class="tag">30 features</span>
+              <span class="tag tag-class">Classification</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Algorithm Selection -->
+    <section class="step-section" id="step-algorithm">
+      <div class="step-header">
+        <div class="step-num">02</div>
+        <div>
+          <h2 class="step-title">Select Algorithm</h2>
+          <p class="step-desc">Pick a machine learning algorithm to build your model</p>
+        </div>
+      </div>
+      <div class="algo-grid" id="algoGrid">
+        <div class="algo-card active" data-algo="lr" id="algo-lr">
+          <div class="algo-icon">📈</div>
+          <h3>Linear / Logistic Regression</h3>
+          <p>Classic statistical approach. Fast training with interpretable weights. Best for linearly separable data.</p>
+          <div class="algo-tags">
+            <span class="tag tag-green">Simple</span>
+            <span class="tag tag-green">Interpretable</span>
+            <span class="tag">Fast</span>
+          </div>
+        </div>
+        <div class="algo-card" data-algo="dt" id="algo-dt">
+          <div class="algo-icon">🌳</div>
+          <h3>Decision Tree</h3>
+          <p>Rule-based tree structure. Highly interpretable with visual decision paths. Handles non-linear boundaries.</p>
+          <div class="algo-tags">
+            <span class="tag tag-green">Visual</span>
+            <span class="tag tag-green">No Scaling</span>
+            <span class="tag">Non-linear</span>
+          </div>
+        </div>
+        <div class="algo-card" data-algo="rf" id="algo-rf">
+          <div class="algo-icon">🌲</div>
+          <h3>Random Forest</h3>
+          <p>Ensemble of decision trees. High accuracy with feature importance. Reduces overfitting via bagging.</p>
+          <div class="algo-tags">
+            <span class="tag tag-purple">High Accuracy</span>
+            <span class="tag tag-purple">Robust</span>
+            <span class="tag">Ensemble</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hyperparameters -->
+      <div class="hyperparams-panel" id="hyperparamsPanel">
+        <h3 class="params-title">⚙️ Hyperparameters</h3>
+        <div class="params-grid" id="paramsGrid">
+          <!-- Dynamically filled -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Train/Test Split -->
+    <section class="step-section" id="step-split">
+      <div class="step-header">
+        <div class="step-num">03</div>
+        <div>
+          <h2 class="step-title">Configure Training</h2>
+          <p class="step-desc">Set the train/test split ratio and training options</p>
+        </div>
+      </div>
+      <div class="config-panel">
+        <div class="config-row">
+          <div class="config-item">
+            <label class="config-label" for="splitSlider">
+              Train/Test Split
+              <span class="config-value" id="splitValue">80% / 20%</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" id="splitSlider" min="50" max="90" value="80" step="5" class="slider" />
+              <div class="slider-labels">
+                <span>50%</span>
+                <span>70%</span>
+                <span>90%</span>
+              </div>
+            </div>
+          </div>
+          <div class="config-item">
+            <label class="config-label" for="seedInput">
+              Random Seed
+              <span class="config-value" id="seedDisplay">42</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" id="seedInput" min="1" max="100" value="42" step="1" class="slider" />
+              <div class="slider-labels">
+                <span>1</span>
+                <span>50</span>
+                <span>100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="split-visual" id="splitVisual">
+          <div class="split-bar-train" id="splitBarTrain" style="width:80%">
+            <span>Train (80%)</span>
+          </div>
+          <div class="split-bar-test" id="splitBarTest" style="width:20%">
+            <span>Test (20%)</span>
+          </div>
+        </div>
+        <button class="train-btn" id="trainBtn">
+          <span class="btn-icon">▶</span>
+          <span id="trainBtnText">Train Model</span>
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Section (hidden initially) -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+
+      <!-- Training Progress -->
+      <div class="training-progress" id="trainingProgress">
+        <div class="progress-header">
+          <span class="progress-icon">⚡</span>
+          <span>Training in Progress...</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-steps" id="progressSteps"></div>
+      </div>
+
+      <!-- Results Dashboard -->
+      <div class="results-dashboard" id="resultsDashboard" style="display:none;">
+        
+        <!-- Metrics Overview -->
+        <div class="step-header">
+          <div class="step-num">04</div>
+          <div>
+            <h2 class="step-title">Model Performance</h2>
+            <p class="step-desc">Evaluation metrics and visualizations</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid">
+          <!-- Filled dynamically -->
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+
+          <!-- Confusion Matrix -->
+          <div class="chart-card" id="confusionCard">
+            <div class="chart-header">
+              <h3>🎯 Confusion Matrix</h3>
+              <p>Predicted vs Actual class labels</p>
+            </div>
+            <div class="confusion-matrix-container" id="confusionMatrix">
+              <!-- Filled dynamically -->
+            </div>
+          </div>
+
+          <!-- ROC Curve -->
+          <div class="chart-card" id="rocCard">
+            <div class="chart-header">
+              <h3>📊 ROC Curve</h3>
+              <p>True Positive Rate vs False Positive Rate</p>
+            </div>
+            <canvas id="rocCanvas" width="420" height="320"></canvas>
+          </div>
+
+          <!-- Feature Importance -->
+          <div class="chart-card" id="featureCard">
+            <div class="chart-header">
+              <h3>🔍 Feature Importance</h3>
+              <p>Contribution of each feature to predictions</p>
+            </div>
+            <div class="feature-bars" id="featureBars">
+              <!-- Filled dynamically -->
+            </div>
+          </div>
+
+          <!-- Scatter / Regression Plot -->
+          <div class="chart-card" id="scatterCard">
+            <div class="chart-header">
+              <h3 id="scatterTitle">🔵 Data Distribution</h3>
+              <p id="scatterDesc">Predicted vs Actual values</p>
+            </div>
+            <canvas id="scatterCanvas" width="420" height="320"></canvas>
+          </div>
+
+        </div>
+
+        <!-- Decision Tree Visualization (shown only for DT) -->
+        <div class="chart-card full-width" id="treeCard" style="display:none;">
+          <div class="chart-header">
+            <h3>🌳 Decision Tree Structure</h3>
+            <p>Visual representation of the learned decision rules</p>
+          </div>
+          <div id="treeVisualization"></div>
+        </div>
+
+        <!-- Learning Curve -->
+        <div class="chart-card full-width" id="learningCard">
+          <div class="chart-header">
+            <h3>📈 Learning Curve</h3>
+            <p>Model performance vs training set size</p>
+          </div>
+          <canvas id="learningCanvas" width="900" height="300"></canvas>
+        </div>
+
+        <!-- Model Report -->
+        <div class="report-card" id="reportCard">
+          <div class="chart-header">
+            <h3>📋 Classification Report</h3>
+            <p>Detailed per-class performance metrics</p>
+          </div>
+          <div class="report-table-container">
+            <table class="report-table" id="reportTable">
+              <!-- Filled dynamically -->
+            </table>
+          </div>
+        </div>
+
+        <!-- Retry Button -->
+        <div class="retry-section">
+          <button class="retry-btn" id="retryBtn">
+            🔄 Try Another Configuration
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>🧠 ML Predictive Modeling Playground &mdash; Built with supervised learning algorithms</p>
+  </footer>
+
+  <script src="ml-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
